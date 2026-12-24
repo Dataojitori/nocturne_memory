@@ -21,7 +21,7 @@ class SearchTokenizer:
     )
 
     CJK_RUN_RE = re.compile(f"[{CJK_CHAR_CLASS}]+")
-    TOKEN_RE = re.compile(rf"[A-Za-z0-9_]+|[{CJK_CHAR_CLASS}]+")
+    TOKEN_RE = re.compile(rf"[^\W{CJK_CHAR_CLASS}]+|[{CJK_CHAR_CLASS}]+")
     SEPARATOR_RE = re.compile(r"[:/.\-]+")
 
     _jieba_lock = Lock()
