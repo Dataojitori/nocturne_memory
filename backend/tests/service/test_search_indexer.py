@@ -25,3 +25,16 @@ async def test_search_indexer_refreshes_on_content_and_alias_changes(graph_servi
     assert initial_results[0]["uri"] == "core://search_note"
     assert updated_results[0]["uri"] == "core://search_note"
     assert alias_results[0]["uri"] == "project://mirrored_search_note"
+
+
+async def test_search_indexer_returns_empty_for_nonpositive_limit(graph_service, search_indexer):
+    await graph_service.create_memory(
+        parent_path="",
+        content="Search limit boundary check",
+        priority=1,
+        title="limit_note",
+    )
+
+    assert len(await search_indexer.search("boundary", limit=1)) == 1
+    assert await search_indexer.search("boundary", limit=0) == []
+    assert await search_indexer.search("boundary", limit=-5) == []

@@ -280,6 +280,8 @@ class SearchIndexer:
         self, query: str, limit: int = 10, domain: Optional[str] = None, namespace: str = ""
     ) -> List[Dict[str, Any]]:
         """Search memories by path and content using the derived FTS index."""
+        if limit <= 0:
+            return []
         async with self._session() as session:
             candidate_limit = max(limit * 5, 50)
             params: Dict[str, Any] = {
